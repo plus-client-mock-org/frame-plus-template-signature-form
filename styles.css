@@ -1,0 +1,281 @@
+:root {
+  color-scheme: light;
+  --bg-top: #f3efe2;
+  --bg-bottom: #dce7ef;
+  --card-bg: rgba(255, 255, 255, 0.92);
+  --card-border: rgba(7, 48, 77, 0.12);
+  --panel-bg: #f9fbfd;
+  --ink: #12324b;
+  --muted: #597185;
+  --primary: #0f5f7f;
+  --primary-strong: #0a4760;
+  --primary-soft: #d9ebf2;
+  --danger: #b5474d;
+  --shadow: 0 24px 80px rgba(9, 39, 61, 0.16);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  font-family: "Segoe UI", "Trebuchet MS", sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at top left, rgba(255, 255, 255, 0.8), transparent 28%),
+    linear-gradient(180deg, var(--bg-top), var(--bg-bottom));
+}
+
+body {
+  min-height: 100vh;
+}
+
+.app-shell {
+  min-height: 100vh;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.signature-card {
+  width: min(100%, 680px);
+  min-height: min(92vh, 920px);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 24px;
+  border: 1px solid var(--card-border);
+  border-radius: 28px;
+  background: var(--card-bg);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(18px);
+}
+
+.brand-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.brand-mark {
+  width: 56px;
+  height: 56px;
+  display: grid;
+  place-items: center;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #0e5a78, #17324d);
+  color: #fff;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.eyebrow {
+  margin: 0 0 6px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+h1 {
+  font-size: clamp(1.9rem, 4vw, 2.6rem);
+  line-height: 1.05;
+}
+
+.flow-section {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.lead {
+  font-size: 1rem;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.notice-banner {
+  padding: 14px 16px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, rgba(15, 95, 127, 0.08), rgba(15, 95, 127, 0.14));
+  color: var(--ink);
+  line-height: 1.45;
+}
+
+.canvas-panel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 18px;
+  border: 1px solid rgba(15, 95, 127, 0.14);
+  border-radius: 24px;
+  background: var(--panel-bg);
+}
+
+.panel-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.panel-heading h2 {
+  margin-bottom: 4px;
+  font-size: 1.1rem;
+}
+
+.panel-heading p {
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+.status-chip {
+  flex-shrink: 0;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: var(--primary-soft);
+  color: var(--primary-strong);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.canvas-frame {
+  flex: 1;
+  min-height: 320px;
+  padding: 10px;
+  border-radius: 22px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(247, 251, 254, 0.96)),
+    repeating-linear-gradient(
+      180deg,
+      transparent 0,
+      transparent 42px,
+      rgba(18, 50, 75, 0.06) 42px,
+      rgba(18, 50, 75, 0.06) 43px
+    );
+  border: 1px solid rgba(15, 95, 127, 0.12);
+}
+
+#signature-canvas {
+  width: 100%;
+  height: clamp(320px, 50vh, 440px);
+  display: block;
+  border-radius: 16px;
+  background: transparent;
+  touch-action: none;
+  cursor: crosshair;
+}
+
+.status-text,
+.error-text {
+  min-height: 1.3em;
+  font-size: 0.95rem;
+}
+
+.status-text {
+  color: var(--muted);
+}
+
+.error-text {
+  color: var(--danger);
+  font-weight: 600;
+}
+
+.action-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: auto;
+}
+
+.button {
+  min-height: 56px;
+  border: 0;
+  border-radius: 18px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 120ms ease, background-color 120ms ease, opacity 120ms ease;
+}
+
+.button:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.button-secondary {
+  background: #e9eef2;
+  color: var(--ink);
+}
+
+.button-primary {
+  background: linear-gradient(135deg, var(--primary), var(--primary-strong));
+  color: #fff;
+}
+
+.confirmation-screen {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  gap: 14px;
+  padding: 28px 10px 12px;
+}
+
+.confirmation-badge {
+  width: 74px;
+  height: 74px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #d4f1e1, #98d7b8);
+  color: #14553a;
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.confirmation-copy {
+  max-width: 32ch;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+@media (max-width: 640px) {
+  .app-shell {
+    padding: 12px;
+  }
+
+  .signature-card {
+    min-height: 100vh;
+    padding: 18px;
+    border-radius: 24px;
+  }
+
+  .panel-heading {
+    flex-direction: column;
+  }
+
+  .action-row {
+    position: sticky;
+    bottom: 0;
+    padding-top: 6px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.92) 24%);
+  }
+}

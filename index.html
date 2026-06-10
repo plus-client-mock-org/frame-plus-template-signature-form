@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EasyFinance Signature Authorization</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <section class="signature-card" aria-labelledby="app-title">
+      <div class="brand-row">
+        <div class="brand-mark" aria-hidden="true">EF</div>
+        <div>
+          <p class="eyebrow">EasyFinance Bank</p>
+          <h1 id="app-title">Authorize card blocking</h1>
+        </div>
+      </div>
+
+      <div id="signature-flow" class="flow-section">
+        <p class="lead">
+          Your voice assistant needs your signature before it can block your card. Sign below to continue.
+        </p>
+
+        <div class="notice-banner" role="note">
+          Review the request carefully. This signature authorizes EasyFinance to block your card immediately.
+        </div>
+
+        <section class="canvas-panel" aria-labelledby="canvas-title">
+          <div class="panel-heading">
+            <div>
+              <h2 id="canvas-title">Signature</h2>
+              <p>Use your finger, touchpad, pen, or mouse.</p>
+            </div>
+            <span class="status-chip">Secure confirmation</span>
+          </div>
+
+          <div class="canvas-frame">
+            <canvas
+              id="signature-canvas"
+              aria-label="Signature drawing area"
+            ></canvas>
+          </div>
+        </section>
+
+        <p id="status-message" class="status-text" aria-live="polite">
+          Please add your signature before submitting.
+        </p>
+        <p id="error-message" class="error-text" aria-live="polite" hidden></p>
+
+        <div class="action-row">
+          <button id="clear-button" class="button button-secondary" type="button">Clear</button>
+          <button id="submit-button" class="button button-primary" type="button" disabled>Submit</button>
+        </div>
+      </div>
+
+      <section id="confirmation-screen" class="confirmation-screen" hidden aria-labelledby="confirmation-title">
+        <div class="confirmation-badge" aria-hidden="true">&#10003;</div>
+        <p class="eyebrow">Submission complete</p>
+        <h2 id="confirmation-title">Signature received</h2>
+        <p class="confirmation-copy">
+          Your signature has been sent to EasyFinance. The voice assistant can now continue with blocking your card.
+        </p>
+      </section>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
