@@ -13,6 +13,7 @@ let isDrawing = false;
 let isSubmitting = false;
 let lastPoint = null;
 let resizeVersion = 0;
+let isSubmitted = false;
 
 function getFrameToken() {
   const segments = window.location.pathname.split("/").filter(Boolean);
@@ -35,8 +36,8 @@ function showError(message) {
 }
 
 function updateSubmitState() {
-  submitButton.disabled = !hasSignature || isSubmitting;
-  clearButton.disabled = isSubmitting;
+  submitButton.disabled = !hasSignature || isSubmitting || isSubmitted;
+  clearButton.disabled = isSubmitting || isSubmitted;
 }
 
 function configureContext() {
@@ -120,6 +121,10 @@ function drawLine(from, to) {
 }
 
 function beginDrawing(event) {
+  if (isSubmitting || isSubmitted) {
+    return;
+  }
+
   event.preventDefault();
   showError("");
 
@@ -136,7 +141,7 @@ function beginDrawing(event) {
 }
 
 function continueDrawing(event) {
-  if (!isDrawing) {
+  if (!isDrawing || isSubmitted) {
     return;
   }
 
@@ -160,6 +165,10 @@ function endDrawing(event) {
 }
 
 function clearSignature() {
+  if (isSubmitted) {
+    return;
+  }
+
   hasSignature = false;
   showError("");
   updateStatus("Please add your signature before submitting.");
@@ -167,8 +176,23 @@ function clearSignature() {
   updateSubmitState();
 }
 
+function showConfirmationState() {
+  isSubmitted = true;
+  isSubmitting = false;
+  isDrawing = false;
+  lastPoint = null;
+
+  document.body.classList.add("is-submitted");
+  signatureFlow.hidden = true;
+  confirmationScreen.hidden = false;
+  canvas.setAttribute("aria-hidden", "true");
+  clearButton.disabled = true;
+  submitButton.disabled = true;
+  updateSubmitState();
+}
+
 async function submitSignature() {
-  if (!hasSignature || isSubmitting) {
+  if (!hasSignature || isSubmitting || isSubmitted) {
     return;
   }
 
@@ -195,13 +219,15 @@ async function submitSignature() {
         "Content-Type": "application/json"
       },
       body: JSON.stringify({
-        type: "signature_capture",
-        bank: "EasyFinance",
-        action: "card_block_authorization",
-        submittedAt: new Date().toISOString(),
-        signature: {
-          mimeType: "image/png",
-          base64
+        payload: {
+          type: "signature_capture",
+          bank: "EasyFinance",
+          action: "card_block_authorization",
+          submittedAt: new Date().toISOString(),
+          signature: {
+            mimeType: "image/png",
+            base64
+          }
         }
       })
     });
@@ -210,8 +236,7 @@ async function submitSignature() {
       throw new Error(`Submission failed with status ${response.status}.`);
     }
 
-    signatureFlow.hidden = true;
-    confirmationScreen.hidden = false;
+    showConfirmationState();
   } catch (error) {
     showError(error instanceof Error ? error.message : "Unable to submit your signature.");
     updateStatus("Submission failed. You can try again without re-signing.");

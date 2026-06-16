@@ -33,6 +33,12 @@ body {
   min-height: 100vh;
 }
 
+body.is-submitted {
+  background:
+    radial-gradient(circle at top, rgba(255, 255, 255, 0.9), transparent 32%),
+    linear-gradient(180deg, #e8f5ec, #d8e9f2);
+}
+
 .app-shell {
   min-height: 100vh;
   padding: 20px;
@@ -239,6 +245,24 @@ h1 {
   padding: 28px 10px 12px;
 }
 
+body.is-submitted .signature-card {
+  min-height: min(72vh, 640px);
+  align-items: center;
+  justify-content: center;
+  padding: 40px 28px;
+  background: rgba(255, 255, 255, 0.96);
+}
+
+body.is-submitted .brand-row {
+  display: none;
+}
+
+body.is-submitted .confirmation-screen {
+  width: 100%;
+  max-width: 420px;
+  padding: 0;
+}
+
 .confirmation-badge {
   width: 74px;
   height: 74px;
@@ -255,6 +279,22 @@ h1 {
   max-width: 32ch;
   color: var(--muted);
   line-height: 1.6;
+}
+
+body.is-submitted .confirmation-badge {
+  width: 96px;
+  height: 96px;
+  font-size: 2.4rem;
+}
+
+body.is-submitted #confirmation-title {
+  font-size: clamp(2rem, 5vw, 2.8rem);
+  line-height: 1.05;
+}
+
+body.is-submitted .confirmation-copy {
+  max-width: 34ch;
+  font-size: 1.05rem;
 }
 
 @media (max-width: 640px) {
