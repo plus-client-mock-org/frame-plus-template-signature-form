@@ -4,7 +4,20 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>EasyFinance Signature Authorization</title>
-  <link rel="stylesheet" href="styles.css">
+  <script>
+    (function ensureFrameBasePath() {
+      const { pathname } = window.location;
+
+      if (!pathname.includes("/frame+/") || pathname.endsWith("/")) {
+        return;
+      }
+
+      const base = document.createElement("base");
+      base.href = `${pathname}/`;
+      document.head.appendChild(base);
+    }());
+  </script>
+  <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
   <main class="app-shell">
@@ -65,6 +78,6 @@
     </section>
   </main>
 
-  <script src="app.js"></script>
+  <script src="./app.js"></script>
 </body>
 </html>
